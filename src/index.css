@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #f3f6fb;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-elevated: #eef3fa;
+    --bg-input: #f8fafd;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(82, 127, 239, 0.28);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-primary: #527fef;
+    --accent-hover: #3e6be0;
+    --accent-purple: #7c6ee6;
+    --status-success: #10b981;
+    --status-warning: #f59e0b;
+    --status-critical: #f43f5e;
+    --card-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  html.dark {
+    --bg-main: #0b1020;
+    --bg-sidebar: #10172a;
+    --bg-card: #1b2542;
+    --bg-elevated: #222e50;
+    --bg-input: #141c33;
+    --border-subtle: rgba(170, 182, 211, 0.13);
+    --border-strong: rgba(82, 127, 239, 0.42);
+    --text-primary: #f5f7ff;
+    --text-secondary: #aab6d3;
+    --text-muted: #7a88ab;
+    --accent-primary: #527fef;
+    --accent-hover: #6a94ff;
+    --accent-purple: #a69af5;
+    --status-success: #10b981;
+    --status-warning: #f59e0b;
+    --status-critical: #f43f5e;
+    --card-shadow: 0 8px 24px rgba(3, 7, 18, 0.35);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html[dir='rtl'] body {
+    font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  .font-mono-clinical {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 136, 171, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 127, 239, 0.55);
+}
+
+/* Utility classes wired to theme variables */
+.lc-bg-main {
+  background-color: var(--bg-main);
+}
+.lc-bg-sidebar {
+  background-color: var(--bg-sidebar);
+}
+.lc-bg-card {
+  background-color: var(--bg-card);
+  box-shadow: var(--card-shadow);
+}
+.lc-bg-elevated {
+  background-color: var(--bg-elevated);
+}
+.lc-bg-input {
+  background-color: var(--bg-input);
+}
+.lc-border {
+  border-color: var(--border-subtle);
+}
+.lc-border-strong {
+  border-color: var(--border-strong);
+}
+.lc-text-primary {
+  color: var(--text-primary);
+}
+.lc-text-secondary {
+  color: var(--text-secondary);
+}
+.lc-text-muted {
+  color: var(--text-muted);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
